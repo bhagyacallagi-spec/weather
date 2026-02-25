@@ -63,11 +63,27 @@ function MarineWeather({ location, coordinates }) {
   }
 
   if (error) {
+    const isUpgradeRequired = error.includes('not supported') || error.includes('subscription') || error.includes('plan');
     return (
       <div className="error-container">
         <Waves size={48} />
         <h3>Unable to load marine data</h3>
-        <p>{error}</p>
+        {isUpgradeRequired ? (
+          <>
+            <p>Marine weather data requires a paid WeatherStack subscription.</p>
+            <p className="error-detail">Current plan: Free (100 calls/month)</p>
+            <a 
+              href="https://weatherstack.com/pricing" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="upgrade-link"
+            >
+              Upgrade to Standard Plan ($9.99/month)
+            </a>
+          </>
+        ) : (
+          <p>{error}</p>
+        )}
         <button className="glass-button" onClick={fetchMarine}>
           Try Again
         </button>

@@ -216,7 +216,22 @@ function HistoricalWeather({ location, coordinates }) {
       {error && (
         <div className="error-banner">
           <Cloud size={20} />
-          <p>{error}</p>
+          {error.includes('not supported') || error.includes('subscription') || error.includes('plan') ? (
+            <div className="error-content">
+              <p>Historical data requires a paid WeatherStack subscription.</p>
+              <p className="error-detail">Current plan: Free (100 calls/month)</p>
+              <a 
+                href="https://weatherstack.com/pricing" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="upgrade-link"
+              >
+                Upgrade to Standard Plan ($9.99/month)
+              </a>
+            </div>
+          ) : (
+            <p>{error}</p>
+          )}
         </div>
       )}
 
