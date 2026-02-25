@@ -30,14 +30,13 @@ weatherApi.interceptors.response.use(
  * @returns {Promise<Object>} Current weather data
  */
 export const getCurrentWeather = async (query, options = {}) => {
-  const { units = 'm', language = 'en' } = options;
+  const { units = 'm' } = options;
   
   const response = await weatherApi.get('/current', {
     params: {
       access_key: API_KEY,
       query,
       units,
-      language,
     },
   });
   
@@ -53,7 +52,6 @@ export const getCurrentWeather = async (query, options = {}) => {
 export const getForecast = async (query, options = {}) => {
   const { 
     units = 'm', 
-    language = 'en',
     forecast_days = 7,
     hourly = 0,
     interval = 1 
@@ -64,7 +62,6 @@ export const getForecast = async (query, options = {}) => {
       access_key: API_KEY,
       query,
       units,
-      language,
       forecast_days,
       hourly,
       interval,
@@ -83,7 +80,6 @@ export const getForecast = async (query, options = {}) => {
 export const getHistoricalWeather = async (query, options = {}) => {
   const { 
     units = 'm', 
-    language = 'en',
     historical_date,
     historical_date_start,
     historical_date_end,
@@ -95,7 +91,6 @@ export const getHistoricalWeather = async (query, options = {}) => {
     access_key: API_KEY,
     query,
     units,
-    language,
     hourly,
     interval,
   };
@@ -124,7 +119,6 @@ export const getHistoricalWeather = async (query, options = {}) => {
 export const getMarineWeather = async (query, options = {}) => {
   const { 
     units = 'm', 
-    language = 'en',
     tide = 0 
   } = options;
   
@@ -133,7 +127,6 @@ export const getMarineWeather = async (query, options = {}) => {
       access_key: API_KEY,
       query,
       units,
-      language,
       tide,
     },
   });
@@ -180,14 +173,13 @@ export const getTimezone = async (query) => {
  * @returns {Promise<Object>} Bulk weather data
  */
 export const getBulkWeather = async (queries, options = {}) => {
-  const { units = 'm', language = 'en' } = options;
+  const { units = 'm' } = options;
   
   const response = await weatherApi.get('/current', {
     params: {
       access_key: API_KEY,
       query: queries.join(';'),
       units,
-      language,
     },
   });
   
